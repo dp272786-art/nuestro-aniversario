@@ -277,7 +277,7 @@
       transition: background-color 0.2s ease, transform 0.15s ease;
     }
 
-    .music-btn.open {
+    .music-btn.playing {
       background: linear-gradient(135deg, var(--accent), var(--accent-strong));
       color: #ffffff;
       border-color: transparent;
@@ -291,33 +291,7 @@
       margin-top: 10px;
       font-size: 0.82rem;
       color: var(--text-muted);
-    }
-
-    .yt-wrap {
-      display: none;
-      margin-top: 14px;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: var(--bg-soft);
-    }
-
-    .yt-wrap.open {
-      display: block;
-    }
-
-    .yt-ratio {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-    }
-
-    .yt-ratio iframe {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
+      min-height: 20px;
     }
 
     .counter-card {
@@ -656,22 +630,12 @@
       <p class="hero-subtitle">Un rincón privado con las primeras veces que construyeron nuestra vida juntos.</p>
     </header>
 
-    <section class="music-box" aria-label="Reproductor de YouTube">
-      <button id="yt-toggle-btn" class="music-btn" type="button">
+    <section class="music-box" aria-label="Canción dedicada">
+      <button id="music-btn" class="music-btn" type="button">
         ¿Quieres escuchar una canción que me recuerda a ti?
       </button>
-      <p id="yt-status" class="music-status">Yenifer Mora — Contra el tiempo (YouTube)</p>
-      <div id="yt-wrap" class="yt-wrap">
-        <div class="yt-ratio">
-          <iframe
-            id="yt-iframe"
-            title="Yenifer Mora — Contra el tiempo"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen
-          ></iframe>
-        </div>
-      </div>
+      <p id="music-status" class="music-status">Yenifer Mora — Contra el tiempo</p>
+      <audio id="bg-music" loop preload="none"></audio>
     </section>
 
     <section class="counter-card" aria-label="Tiempo caminando juntos">
@@ -741,7 +705,8 @@
       pin: "2112",
       timeZone: "America/Caracas",
       start: { year: 2021, month: 12, day: 21, hour: 23, minute: 47, second: 0 },
-      youtubeVideoId: "",
+      musicUrl: "musica.mp3",
+      musicTitle: "Yenifer Mora — Contra el tiempo",
       letterText: `Hoy hace 5 años nos hicimos novios a las 11:47 de la noche de tu cumpleaños, 6 meses después de descubrir que tanto nos podíamos querer, yo estaba tan feliz esa noche que no pude dormir y hay muchas veces que me quede pensando en las primeras veces de todas las cosas que hicimos y lo hermoso que fue para los dos, de verdad te doy las gracias por hacerme conocer el amor de esas maneras que me enseñastes, te agradezco tanto la dicha de ser tu pareja y haber descubierto lo hermoso de la vida a tu lado. Hay varias fotos que recopilan un poco de todas las primeras veces de muchas cosas que hemos hecho. Ojalá pronto pueda hacer un álbum para recolectar mas de nuestra vida juntos. Te amo hoy mañana y siempre, feliz aniversario❤️`,
       signature: "Siempre tuyo.",
       photos: [
@@ -806,10 +771,9 @@
     const mainContent = document.getElementById("main-content");
     const themeToggle = document.getElementById("theme-toggle");
 
-    const ytToggleBtn = document.getElementById("yt-toggle-btn");
-    const ytStatus = document.getElementById("yt-status");
-    const ytWrap = document.getElementById("yt-wrap");
-    const ytIframe = document.getElementById("yt-iframe");
+    const musicBtn = document.getElementById("music-btn");
+    const musicStatus = document.getElementById("music-status");
+    const bgMusic = document.getElementById("bg-music");
 
     const letterBody = document.getElementById("letter-body");
     const letterSignature = document.getElementById("letter-signature");
@@ -824,39 +788,38 @@
     letterBody.textContent = CONFIG.letterText;
     letterSignature.textContent = CONFIG.signature;
 
-    function buildYoutubeEmbedUrl(videoId) {
-      const cleanId = (videoId || "").trim();
-      if (!cleanId) return "";
-      const params = new URLSearchParams({
-        autoplay: "1",
-        rel: "0",
-        playsinline: "1"
-      });
-      return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(cleanId)}?${params.toString()}`;
+    bgMusic.src = CONFIG.musicUrl;
+    bgMusic.volume = 0.55;
+    musicStatus.textContent = CONFIG.musicTitle;
+
+    function syncMusicUI() {
+      const playing = !bgMusic.paused;
+      musicBtn.classList.toggle("playing", playing);
+      musicBtn.textContent = playing
+        ? "Pausar: ¿Quieres escuchar una canción que me recuerda a ti?"
+        : "¿Quieres escuchar una canción que me recuerda a ti?";
+      musicStatus.textContent = playing
+        ? `Reproduciendo: ${CONFIG.musicTitle}`
+        : CONFIG.musicTitle;
     }
 
-    ytToggleBtn.addEventListener("click", () => {
-      const isOpen = ytWrap.classList.contains("open");
-      if (isOpen) {
-        ytWrap.classList.remove("open");
-        ytToggleBtn.classList.remove("open");
-        ytIframe.src = "";
-        ytStatus.textContent = "Yenifer Mora — Contra el tiempo (YouTube)";
-        return;
+    musicBtn.addEventListener("click", async () => {
+      try {
+        if (bgMusic.paused) {
+          await bgMusic.play();
+        } else {
+          bgMusic.pause();
+        }
+        syncMusicUI();
+      } catch {
+        musicStatus.textContent = "Revisa que musica.mp3 esté en la raíz del repositorio y toca de nuevo.";
       }
+    });
 
-      const embedUrl = buildYoutubeEmbedUrl(CONFIG.youtubeVideoId);
-      if (!embedUrl) {
-        ytWrap.classList.add("open");
-        ytToggleBtn.classList.add("open");
-        ytStatus.textContent = "Pega el ID del video en CONFIG.youtubeVideoId dentro de index.html.";
-        return;
-      }
-
-      ytIframe.src = embedUrl;
-      ytWrap.classList.add("open");
-      ytToggleBtn.classList.add("open");
-      ytStatus.textContent = "Reproduciendo dentro de la página — toca Play si el navegador lo pide.";
+    bgMusic.addEventListener("play", syncMusicUI);
+    bgMusic.addEventListener("pause", syncMusicUI);
+    bgMusic.addEventListener("error", () => {
+      musicStatus.textContent = "No se pudo cargar musica.mp3 desde la raíz del repositorio.";
     });
 
     function syncThemeLabel() {
@@ -890,9 +853,6 @@
     }
 
     function lock() {
-      ytWrap.classList.remove("open");
-      ytToggleBtn.classList.remove("open");
-      ytIframe.src = "";
       mainContent.classList.remove("visible");
       lockScreen.classList.remove("unlocked");
       lockBtn.style.display = "none";
@@ -969,74 +929,3 @@
 
     updateCounter();
     setInterval(updateCounter, 1000);
-
-    CONFIG.photos.forEach((photo) => {
-      const card = document.createElement("article");
-      card.className = photo.featured ? "photo-card featured" : "photo-card";
-
-      const frame = document.createElement("div");
-      frame.className = "photo-frame";
-
-      const img = document.createElement("img");
-      img.src = photo.src;
-      img.alt = photo.title;
-      img.loading = "lazy";
-
-      const fallback = document.createElement("div");
-      fallback.className = "photo-fallback";
-      fallback.innerHTML = `<span>${photo.src}</span><p>Sube este archivo a la raíz del repositorio.</p>`;
-
-      img.addEventListener("error", () => {
-        img.style.display = "none";
-        fallback.style.display = "flex";
-      });
-
-      card.addEventListener("click", () => {
-        if (img.style.display === "none") return;
-        lightboxImg.src = photo.src;
-        lightboxCaption.textContent = photo.note ? `${photo.title} — ${photo.note}` : photo.title;
-        lightbox.classList.add("open");
-      });
-
-      const caption = document.createElement("div");
-      caption.className = "photo-caption";
-      caption.innerHTML = `
-        <div class="photo-index">${photo.label}</div>
-        <h3 class="photo-title">${photo.title}</h3>
-        ${photo.note ? `<p class="photo-note">${photo.note}</p>` : ""}
-      `;
-
-      frame.appendChild(img);
-      frame.appendChild(fallback);
-      card.appendChild(frame);
-      card.appendChild(caption);
-      galleryList.appendChild(card);
-    });
-
-    function closeLightbox() {
-      lightbox.classList.remove("open");
-      lightboxImg.src = "";
-    }
-    lightboxClose.addEventListener("click", closeLightbox);
-    lightbox.addEventListener("click", (e) => {
-      if (e.target === lightbox) closeLightbox();
-    });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeLightbox();
-    });
-
-    copyLetterBtn.addEventListener("click", async () => {
-      const full = `${CONFIG.letterText}\n\n${CONFIG.signature}`;
-      try {
-        await navigator.clipboard.writeText(full);
-        copyLetterBtn.textContent = "¡Copiada!";
-      } catch {
-        copyLetterBtn.textContent = "No se pudo copiar";
-      }
-      setTimeout(() => {
-        copyLetterBtn.textContent = "Copiar carta";
-      }, 2000);
-    });
-  </script>
-</body>
-</html>
