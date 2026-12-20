@@ -92,7 +92,6 @@
       transform: scale(0.96);
     }
 
-    /* Pantalla de bloqueo */
     #lock-screen {
       position: fixed;
       inset: 0;
@@ -211,7 +210,6 @@
       75% { transform: translateX(-5px); }
     }
 
-    /* Contenido principal */
     #main-content {
       max-width: 720px;
       margin: 0 auto;
@@ -255,7 +253,6 @@
       margin: 0 auto;
     }
 
-    /* Contador */
     .counter-card {
       background: var(--bg-elevated);
       border: 1px solid var(--border);
@@ -310,7 +307,6 @@
       margin-top: 16px;
     }
 
-    /* Carta */
     .letter-card {
       background: var(--bg-elevated);
       border: 1px solid var(--border);
@@ -380,7 +376,6 @@
       border-color: var(--accent-strong);
     }
 
-    /* Galería */
     .section-header {
       text-align: center;
       margin-bottom: 30px;
@@ -499,7 +494,6 @@
       margin-top: 64px;
     }
 
-    /* Lightbox */
     #lightbox {
       position: fixed;
       inset: 0;
@@ -684,9 +678,9 @@
           note: ""
         },
         {
-          src: "foto6.jpg",
-          label: "04 · Escapada",
-          title: "NUESTRO PRIMER VIAJE A LA PLAYA JUNTOS",
+          src: "foto4.jpg",
+          label: "04 · Familia",
+          title: "NUESTRA PRIMERA MASCOTA JUNTOS",
           note: ""
         },
         {
@@ -696,15 +690,15 @@
           note: ""
         },
         {
-          src: "foto7.jpg",
-          label: "06 · Ruta",
-          title: "NUESTRO PRIMER VIAJE LARGO EN MOTO",
+          src: "foto6.jpg",
+          label: "06 · Escapada",
+          title: "NUESTRO PRIMER VIAJE A LA PLAYA JUNTOS",
           note: ""
         },
         {
-          src: "foto4.jpg",
-          label: "07 · Familia",
-          title: "NUESTRA PRIMERA MASCOTA JUNTOS",
+          src: "foto7.jpg",
+          label: "07 · Ruta",
+          title: "NUESTRO PRIMER VIAJE LARGO EN MOTO",
           note: ""
         },
         {
@@ -799,12 +793,11 @@
         second: "2-digit",
         hour12: false
       });
-      const parts = Object.fromEntries(
+      return Object.fromEntries(
         fmt.formatToParts(date)
           .filter((p) => p.type !== "literal")
           .map((p) => [p.type, Number(p.value)])
       );
-      return parts;
     }
 
     function daysInMonth(year, month1to12) {
