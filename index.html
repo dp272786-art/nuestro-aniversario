@@ -58,7 +58,6 @@
       overflow-x: hidden;
     }
 
-    /* Controles superiores */
     .top-controls {
       position: fixed;
       top: 16px;
@@ -82,13 +81,8 @@
       align-items: center;
       gap: 6px;
       box-shadow: var(--shadow);
-      transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
-    .icon-btn:hover { border-color: var(--accent); }
-    .icon-btn:active { transform: scale(0.96); }
-
-    /* Pantalla de bloqueo */
     #lock-screen {
       position: fixed;
       inset: 0;
@@ -100,16 +94,6 @@
       align-items: center;
       justify-content: center;
       padding: 24px;
-      transition: opacity 0.35s ease;
-    }
-
-    #lock-screen.is-hiding {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    #lock-screen.is-hidden {
-      display: none;
     }
 
     .lock-card {
@@ -160,7 +144,6 @@
       text-align: center;
       color: var(--text);
       outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     #pin-input:focus {
@@ -173,11 +156,10 @@
       font-size: 0.83rem;
       color: var(--error);
       margin: 12px 0 14px;
-      opacity: 0;
-      transition: opacity 0.2s ease;
+      display: none;
     }
 
-    #pin-error.visible { opacity: 1; }
+    #pin-error.visible { display: block; }
 
     .btn-primary {
       width: 100%;
@@ -190,10 +172,7 @@
       font-weight: 500;
       cursor: pointer;
       box-shadow: 0 10px 24px rgba(184, 99, 126, 0.24);
-      transition: transform 0.15s ease;
     }
-
-    .btn-primary:active { transform: scale(0.98); }
 
     .shake { animation: shake 0.35s ease; }
 
@@ -204,22 +183,14 @@
       75% { transform: translateX(-5px); }
     }
 
-    /* Contenido principal */
     #main-content {
       display: none;
       max-width: 720px;
       margin: 0 auto;
       padding: 86px 20px 84px;
-      opacity: 0;
-      transform: translateY(14px);
-      transition: opacity 0.45s ease, transform 0.45s ease;
     }
 
-    #main-content.visible {
-      display: block;
-      opacity: 1;
-      transform: translateY(0);
-    }
+    #main-content.visible { display: block; }
 
     .hero {
       text-align: center;
@@ -250,7 +221,6 @@
       margin: 0 auto;
     }
 
-    /* Música */
     .music-box {
       background: var(--bg-elevated);
       border: 1px solid var(--border);
@@ -272,7 +242,6 @@
       font-size: 1.25rem;
       font-weight: 600;
       cursor: pointer;
-      transition: background-color 0.2s ease, transform 0.15s ease;
     }
 
     .music-btn.playing {
@@ -281,8 +250,6 @@
       border-color: transparent;
     }
 
-    .music-btn:active { transform: scale(0.98); }
-
     .music-status {
       margin-top: 10px;
       font-size: 0.82rem;
@@ -290,7 +257,6 @@
       min-height: 20px;
     }
 
-    /* Contador */
     .counter-card {
       background: var(--bg-elevated);
       border: 1px solid var(--border);
@@ -345,7 +311,6 @@
       margin-top: 16px;
     }
 
-    /* Carta */
     .letter-card {
       background: var(--bg-elevated);
       border: 1px solid var(--border);
@@ -408,12 +373,8 @@
       padding: 9px 16px;
       font-size: 0.82rem;
       cursor: pointer;
-      transition: border-color 0.2s ease;
     }
 
-    .btn-ghost:hover { border-color: var(--accent-strong); }
-
-    /* Galería */
     .section-header {
       text-align: center;
       margin-bottom: 30px;
@@ -444,17 +405,11 @@
       overflow: hidden;
       box-shadow: var(--shadow);
       cursor: pointer;
-      transition: transform 0.25s ease, border-color 0.25s ease;
     }
 
     .photo-card.featured {
       border-color: var(--accent);
       background: linear-gradient(180deg, var(--bg-soft) 0%, var(--bg-elevated) 42%);
-    }
-
-    .photo-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--accent-strong);
     }
 
     .photo-frame {
@@ -470,10 +425,7 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.45s ease;
     }
-
-    .photo-card:hover .photo-frame img { transform: scale(1.02); }
 
     .photo-fallback {
       position: absolute;
@@ -485,13 +437,6 @@
       text-align: center;
       padding: 24px;
       color: var(--text-muted);
-    }
-
-    .photo-fallback span {
-      font-family: var(--font-serif);
-      font-size: 1.55rem;
-      color: var(--accent-strong);
-      margin-bottom: 6px;
     }
 
     .photo-caption { padding: 22px 24px 26px; }
@@ -528,13 +473,11 @@
       margin-top: 64px;
     }
 
-    /* Lightbox */
     #lightbox {
       position: fixed;
       inset: 0;
       z-index: 200;
       background: rgba(23, 16, 20, 0.92);
-      backdrop-filter: blur(8px);
       display: none;
       flex-direction: column;
       align-items: center;
@@ -598,9 +541,8 @@
 
       <input
         id="pin-input"
-        type="password"
+        type="tel"
         inputmode="numeric"
-        pattern="[0-9]*"
         maxlength="4"
         placeholder="••••"
         autocomplete="off"
@@ -630,30 +572,12 @@
     <section class="counter-card" aria-label="Tiempo caminando juntos">
       <p class="counter-label">Tiempo caminando juntos</p>
       <div class="counter-grid">
-        <div class="time-box">
-          <div class="time-value" id="years">0</div>
-          <div class="time-unit">Años</div>
-        </div>
-        <div class="time-box">
-          <div class="time-value" id="months">0</div>
-          <div class="time-unit">Meses</div>
-        </div>
-        <div class="time-box">
-          <div class="time-value" id="days">0</div>
-          <div class="time-unit">Días</div>
-        </div>
-        <div class="time-box">
-          <div class="time-value" id="hours">00</div>
-          <div class="time-unit">Horas</div>
-        </div>
-        <div class="time-box">
-          <div class="time-value" id="minutes">00</div>
-          <div class="time-unit">Minutos</div>
-        </div>
-        <div class="time-box">
-          <div class="time-value" id="seconds">00</div>
-          <div class="time-unit">Segundos</div>
-        </div>
+        <div class="time-box"><div class="time-value" id="years">0</div><div class="time-unit">Años</div></div>
+        <div class="time-box"><div class="time-value" id="months">0</div><div class="time-unit">Meses</div></div>
+        <div class="time-box"><div class="time-value" id="days">0</div><div class="time-unit">Días</div></div>
+        <div class="time-box"><div class="time-value" id="hours">00</div><div class="time-unit">Horas</div></div>
+        <div class="time-box"><div class="time-value" id="minutes">00</div><div class="time-unit">Minutos</div></div>
+        <div class="time-box"><div class="time-value" id="seconds">00</div><div class="time-unit">Segundos</div></div>
       </div>
       <p class="counter-origin">Hora oficial de Venezuela (America/Caracas, UTC-4)</p>
     </section>
@@ -678,9 +602,7 @@
       <div class="gallery-list" id="gallery-list"></div>
     </section>
 
-    <footer>
-      Hecho con amor · 5 años juntos
-    </footer>
+    <footer>Hecho con amor · 5 años juntos</footer>
   </main>
 
   <div id="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada">
@@ -690,296 +612,263 @@
   </div>
 
   <script>
-    const CONFIG = {
-      pin: "2112",
-      timeZone: "America/Caracas",
-      start: { year: 2021, month: 12, day: 21, hour: 23, minute: 47, second: 0 },
-      musicUrl: "musica.mp3",
-      musicTitle: "Yenifer Mora — Contra el tiempo",
-      letterText: `Hoy hace 5 años nos hicimos novios a las 11:47 de la noche de tu cumpleaños, 6 meses después de descubrir que tanto nos podíamos querer, yo estaba tan feliz esa noche que no pude dormir y hay muchas veces que me quede pensando en las primeras veces de todas las cosas que hicimos y lo hermoso que fue para los dos, de verdad te doy las gracias por hacerme conocer el amor de esas maneras que me enseñastes, te agradezco tanto la dicha de ser tu pareja y haber descubierto lo hermoso de la vida a tu lado. Hay varias fotos que recopilan un poco de todas las primeras veces de muchas cosas que hemos hecho. Ojalá pronto pueda hacer un álbum para recolectar mas de nuestra vida juntos. Te amo hoy mañana y siempre, feliz aniversario❤️`,
-      signature: "Siempre tuyo.",
-      photos: [
-        { src: "foto1.jpg", label: "01 · Primer recuerdo", title: "LA FOTO CON QUE EMPEZÓ TODO", note: "" },
-        { src: "foto2.jpg", label: "02 · Detalle", title: "LA PRIMERA VEZ QUE TE HICE UN REGALO", note: "" },
-        { src: "foto3.jpg", label: "03 · Noches", title: "LA PRIMERA VEZ QUE DORMIMOS JUNTOS", note: "" },
-        { src: "foto4.jpg", label: "04 · Familia", title: "NUESTRA PRIMERA MASCOTA JUNTOS", note: "" },
-        { src: "foto5.jpg", label: "05 · Proyecto", title: "NUESTRO PRIMER EMPRENDIMIENTO JUNTOS", note: "" },
-        { src: "foto6.jpg", label: "06 · Escapada", title: "NUESTRO PRIMER VIAJE A LA PLAYA JUNTOS", note: "" },
-        { src: "foto7.jpg", label: "07 · Ruta", title: "NUESTRO PRIMER VIAJE LARGO EN MOTO", note: "" },
-        {
-          src: "foto8.jpg",
-          label: "08 · Nuestro mayor milagro",
-          title: "Y NUESTRO PRIMER HIJO",
-          note: "gracias por darme esto tan bello de mi vida, la dicha de hacerme el padre de nuestra hija, jamás me alcanzarán las palabras para agradecer esto que me diste. Te amo❤️",
-          featured: true
-        }
-      ]
-    };
+    (function () {
+      const CONFIG = {
+        pin: "2112",
+        timeZone: "America/Caracas",
+        start: { year: 2021, month: 12, day: 21, hour: 23, minute: 47, second: 0 },
+        musicUrl: "musica.mp3",
+        musicTitle: "Yenifer Mora — Contra el tiempo",
+        letterText: `Hoy hace 5 años nos hicimos novios a las 11:47 de la noche de tu cumpleaños, 6 meses después de descubrir que tanto nos podíamos querer, yo estaba tan feliz esa noche que no pude dormir y hay muchas veces que me quede pensando en las primeras veces de todas las cosas que hicimos y lo hermoso que fue para los dos, de verdad te doy las gracias por hacerme conocer el amor de esas maneras que me enseñastes, te agradezco tanto la dicha de ser tu pareja y haber descubierto lo hermoso de la vida a tu lado. Hay varias fotos que recopilan un poco de todas las primeras veces de muchas cosas que hemos hecho. Ojalá pronto pueda hacer un álbum para recolectar mas de nuestra vida juntos. Te amo hoy mañana y siempre, feliz aniversario❤️`,
+        signature: "Siempre tuyo.",
+        photos: [
+          { src: "foto1.jpg", label: "01 · Primer recuerdo", title: "LA FOTO CON QUE EMPEZÓ TODO", note: "" },
+          { src: "foto2.jpg", label: "02 · Detalle", title: "LA PRIMERA VEZ QUE TE HICE UN REGALO", note: "" },
+          { src: "foto3.jpg", label: "03 · Noches", title: "LA PRIMERA VEZ QUE DORMIMOS JUNTOS", note: "" },
+          { src: "foto4.jpg", label: "04 · Familia", title: "NUESTRA PRIMERA MASCOTA JUNTOS", note: "" },
+          { src: "foto5.jpg", label: "05 · Proyecto", title: "NUESTRO PRIMER EMPRENDIMIENTO JUNTOS", note: "" },
+          { src: "foto6.jpg", label: "06 · Escapada", title: "NUESTRO PRIMER VIAJE A LA PLAYA JUNTOS", note: "" },
+          { src: "foto7.jpg", label: "07 · Ruta", title: "NUESTRO PRIMER VIAJE LARGO EN MOTO", note: "" },
+          {
+            src: "foto8.jpg",
+            label: "08 · Nuestro mayor milagro",
+            title: "Y NUESTRO PRIMER HIJO",
+            note: "gracias por darme esto tan bello de mi vida, la dicha de hacerme el padre de nuestra hija, jamás me alcanzarán las palabras para agradecer esto que me diste. Te amo❤️",
+            featured: true
+          }
+        ]
+      };
 
-    const $ = (id) => document.getElementById(id);
+      const lockScreen = document.getElementById("lock-screen");
+      const lockCard = document.getElementById("lock-card");
+      const pinInput = document.getElementById("pin-input");
+      const pinError = document.getElementById("pin-error");
+      const unlockBtn = document.getElementById("unlock-btn");
+      const lockBtn = document.getElementById("lock-btn");
+      const mainContent = document.getElementById("main-content");
+      const themeToggle = document.getElementById("theme-toggle");
 
-    const lockScreen = $("lock-screen");
-    const lockCard = $("lock-card");
-    const pinInput = $("pin-input");
-    const pinError = $("pin-error");
-    const unlockBtn = $("unlock-btn");
-    const lockBtn = $("lock-btn");
-    const mainContent = $("main-content");
-    const themeToggle = $("theme-toggle");
+      const musicBtn = document.getElementById("music-btn");
+      const musicStatus = document.getElementById("music-status");
+      const bgMusic = document.getElementById("bg-music");
 
-    const musicBtn = $("music-btn");
-    const musicStatus = $("music-status");
-    const bgMusic = $("bg-music");
+      const letterBody = document.getElementById("letter-body");
+      const letterSignature = document.getElementById("letter-signature");
+      const copyLetterBtn = document.getElementById("copy-letter-btn");
+      const galleryList = document.getElementById("gallery-list");
 
-    const letterBody = $("letter-body");
-    const letterSignature = $("letter-signature");
-    const copyLetterBtn = $("copy-letter-btn");
-    const galleryList = $("gallery-list");
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightbox-img");
+      const lightboxCaption = document.getElementById("lightbox-caption");
+      const lightboxClose = document.getElementById("lightbox-close");
 
-    const lightbox = $("lightbox");
-    const lightboxImg = $("lightbox-img");
-    const lightboxCaption = $("lightbox-caption");
-    const lightboxClose = $("lightbox-close");
-
-    let isUnlocking = false;
-
-    /* Tema */
-    function syncThemeLabel() {
-      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-      themeToggle.textContent = isDark ? "Claro" : "Oscuro";
-    }
-    syncThemeLabel();
-
-    themeToggle.addEventListener("click", () => {
-      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", next);
+      function syncThemeLabel() {
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        themeToggle.textContent = isDark ? "Claro" : "Oscuro";
+      }
       syncThemeLabel();
-    });
 
-    /* Bloqueo / Desbloqueo */
-    function unlock() {
-      if (isUnlocking) return;
-      const value = String(pinInput.value || "").replace(/\D/g, "");
-
-      if (value !== CONFIG.pin) {
-        pinError.classList.add("visible");
-        lockCard.classList.remove("shake");
-        void lockCard.offsetWidth;
-        lockCard.classList.add("shake");
-        pinInput.focus();
-        return;
-      }
-
-      isUnlocking = true;
-      pinError.classList.remove("visible");
-      pinInput.value = "";
-
-      mainContent.style.display = "block";
-      requestAnimationFrame(() => {
-        mainContent.classList.add("visible");
-        lockScreen.classList.add("is-hiding");
+      themeToggle.addEventListener("click", function () {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        syncThemeLabel();
       });
 
-      lockBtn.style.display = "inline-flex";
-
-      setTimeout(() => {
-        lockScreen.classList.add("is-hidden");
-        isUnlocking = false;
-      }, 360);
-    }
-
-    function lock() {
-      bgMusic.pause();
-      syncMusicUI();
-
-      lockScreen.classList.remove("is-hidden", "is-hiding");
-      mainContent.classList.remove("visible");
-      mainContent.style.display = "none";
-      lockBtn.style.display = "none";
-      pinInput.value = "";
-      pinError.classList.remove("visible");
-      window.scrollTo({ top: 0, behavior: "instant" });
-      setTimeout(() => pinInput.focus(), 100);
-    }
-
-    unlockBtn.addEventListener("click", unlock);
-    lockBtn.addEventListener("click", lock);
-
-    pinInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        unlock();
-      }
-    });
-
-    pinInput.addEventListener("input", () => {
-      const cleaned = String(pinInput.value || "").replace(/\D/g, "").slice(0, 4);
-      if (pinInput.value !== cleaned) pinInput.value = cleaned;
-      pinError.classList.remove("visible");
-      if (cleaned.length === 4) {
-        setTimeout(unlock, 60);
-      }
-    });
-
-    /* Música */
-    bgMusic.src = CONFIG.musicUrl;
-    bgMusic.volume = 0.55;
-
-    function syncMusicUI() {
-      const playing = !bgMusic.paused;
-      musicBtn.classList.toggle("playing", playing);
-      musicBtn.textContent = playing
-        ? "Pausar: ¿Quieres escuchar una canción que me recuerda a ti?"
-        : "¿Quieres escuchar una canción que me recuerda a ti?";
-      musicStatus.textContent = playing
-        ? `Reproduciendo: ${CONFIG.musicTitle}`
-        : CONFIG.musicTitle;
-    }
-
-    musicBtn.addEventListener("click", async () => {
-      try {
-        if (bgMusic.paused) {
-          await bgMusic.play();
-        } else {
-          bgMusic.pause();
+      function unlock() {
+        const value = String(pinInput.value || "").replace(/\D/g, "");
+        if (value !== CONFIG.pin) {
+          pinError.classList.add("visible");
+          lockCard.classList.remove("shake");
+          void lockCard.offsetWidth;
+          lockCard.classList.add("shake");
+          return;
         }
+        pinError.classList.remove("visible");
+        pinInput.value = "";
+        lockScreen.style.display = "none";
+        mainContent.classList.add("visible");
+        lockBtn.style.display = "inline-flex";
+      }
+
+      function lock() {
+        bgMusic.pause();
         syncMusicUI();
-      } catch {
-        musicStatus.textContent = "Revisa que musica.mp3 esté en la raíz del repositorio y toca de nuevo.";
+        mainContent.classList.remove("visible");
+        lockScreen.style.display = "flex";
+        lockBtn.style.display = "none";
+        pinInput.value = "";
+        pinError.classList.remove("visible");
+        window.scrollTo(0, 0);
       }
-    });
 
-    bgMusic.addEventListener("play", syncMusicUI);
-    bgMusic.addEventListener("pause", syncMusicUI);
-    bgMusic.addEventListener("error", () => {
-      musicStatus.textContent = "No se pudo cargar musica.mp3 desde la raíz del repositorio.";
-    });
+      unlockBtn.addEventListener("click", unlock);
+      lockBtn.addEventListener("click", lock);
 
-    /* Contador Venezuela */
-    function getVenezuelaParts(date = new Date()) {
-      const fmt = new Intl.DateTimeFormat("en-CA", {
-        timeZone: CONFIG.timeZone,
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit",
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        hour12: false
-      });
-      return Object.fromEntries(
-        fmt.formatToParts(date)
-          .filter((p) => p.type !== "literal")
-          .map((p) => [p.type, Number(p.value)])
-      );
-    }
-
-    function daysInMonth(year, month1to12) {
-      return new Date(year, month1to12, 0).getDate();
-    }
-
-    function updateCounter() {
-      const now = getVenezuelaParts(new Date());
-      const s = CONFIG.start;
-
-      let years = now.year - s.year;
-      let months = now.month - s.month;
-      let days = now.day - s.day;
-      let hours = now.hour - s.hour;
-      let minutes = now.minute - s.minute;
-      let seconds = now.second - s.second;
-
-      if (seconds < 0) { seconds += 60; minutes -= 1; }
-      if (minutes < 0) { minutes += 60; hours -= 1; }
-      if (hours < 0) { hours += 24; days -= 1; }
-      if (days < 0) {
-        const prevMonth = now.month === 1 ? 12 : now.month - 1;
-        const prevYear = now.month === 1 ? now.year - 1 : now.year;
-        days += daysInMonth(prevYear, prevMonth);
-        months -= 1;
-      }
-      if (months < 0) { months += 12; years -= 1; }
-
-      if (years < 0) years = months = days = hours = minutes = seconds = 0;
-
-      $("years").textContent = years;
-      $("months").textContent = months;
-      $("days").textContent = days;
-      $("hours").textContent = String(hours).padStart(2, "0");
-      $("minutes").textContent = String(minutes).padStart(2, "0");
-      $("seconds").textContent = String(seconds).padStart(2, "0");
-    }
-
-    updateCounter();
-    setInterval(updateCounter, 1000);
-
-    /* Carta */
-    letterBody.textContent = CONFIG.letterText;
-    letterSignature.textContent = CONFIG.signature;
-
-    copyLetterBtn.addEventListener("click", async () => {
-      const full = `${CONFIG.letterText}\n\n${CONFIG.signature}`;
-      try {
-        await navigator.clipboard.writeText(full);
-        copyLetterBtn.textContent = "¡Copiada!";
-      } catch {
-        copyLetterBtn.textContent = "No se pudo copiar";
-      }
-      setTimeout(() => { copyLetterBtn.textContent = "Copiar carta"; }, 2000);
-    });
-
-    /* Galería y Lightbox */
-    CONFIG.photos.forEach((photo) => {
-      const card = document.createElement("article");
-      card.className = photo.featured ? "photo-card featured" : "photo-card";
-
-      const frame = document.createElement("div");
-      frame.className = "photo-frame";
-
-      const img = document.createElement("img");
-      img.src = photo.src;
-      img.alt = photo.title;
-      img.loading = "lazy";
-
-      const fallback = document.createElement("div");
-      fallback.className = "photo-fallback";
-      fallback.innerHTML = `<span>${photo.src}</span><p>Sube este archivo a la raíz del repositorio.</p>`;
-
-      img.addEventListener("error", () => {
-        img.style.display = "none";
-        fallback.style.display = "flex";
+      pinInput.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          unlock();
+        }
       });
 
-      card.addEventListener("click", () => {
-        if (img.style.display === "none") return;
-        lightboxImg.src = photo.src;
-        lightboxCaption.textContent = photo.note ? `${photo.title} — ${photo.note}` : photo.title;
-        lightbox.classList.add("open");
+      pinInput.addEventListener("input", function () {
+        const cleaned = String(pinInput.value || "").replace(/\D/g, "").slice(0, 4);
+        if (pinInput.value !== cleaned) pinInput.value = cleaned;
+        pinError.classList.remove("visible");
+        if (cleaned.length === 4) unlock();
       });
 
-      const caption = document.createElement("div");
-      caption.className = "photo-caption";
-      caption.innerHTML = `
-        <div class="photo-index">${photo.label}</div>
-        <h3 class="photo-title">${photo.title}</h3>
-        ${photo.note ? `<p class="photo-note">${photo.note}</p>` : ""}
-      `;
+      bgMusic.src = CONFIG.musicUrl;
+      bgMusic.volume = 0.55;
 
-      frame.appendChild(img);
-      frame.appendChild(fallback);
-      card.appendChild(frame);
-      card.appendChild(caption);
-      galleryList.appendChild(card);
-    });
+      function syncMusicUI() {
+        const playing = !bgMusic.paused;
+        musicBtn.classList.toggle("playing", playing);
+        musicBtn.textContent = playing
+          ? "Pausar: ¿Quieres escuchar una canción que me recuerda a ti?"
+          : "¿Quieres escuchar una canción que me recuerda a ti?";
+        musicStatus.textContent = playing
+          ? "Reproduciendo: " + CONFIG.musicTitle
+          : CONFIG.musicTitle;
+      }
 
-    function closeLightbox() {
-      lightbox.classList.remove("open");
-      lightboxImg.src = "";
-    }
+      musicBtn.addEventListener("click", async function () {
+        try {
+          if (bgMusic.paused) await bgMusic.play();
+          else bgMusic.pause();
+          syncMusicUI();
+        } catch (e) {
+          musicStatus.textContent = "Revisa que musica.mp3 esté en la raíz del repositorio y toca de nuevo.";
+        }
+      });
 
-    lightboxClose.addEventListener("click", closeLightbox);
-    lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLightbox(); });
+      bgMusic.addEventListener("play", syncMusicUI);
+      bgMusic.addEventListener("pause", syncMusicUI);
+      bgMusic.addEventListener("error", function () {
+        musicStatus.textContent = "No se pudo cargar musica.mp3 desde la raíz del repositorio.";
+      });
+
+      function getVenezuelaParts(date) {
+        const fmt = new Intl.DateTimeFormat("en-CA", {
+          timeZone: CONFIG.timeZone,
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: false
+        });
+        return Object.fromEntries(
+          fmt.formatToParts(date)
+            .filter(function (p) { return p.type !== "literal"; })
+            .map(function (p) { return [p.type, Number(p.value)]; })
+        );
+      }
+
+      function daysInMonth(year, month1to12) {
+        return new Date(year, month1to12, 0).getDate();
+      }
+
+      function updateCounter() {
+        const now = getVenezuelaParts(new Date());
+        const s = CONFIG.start;
+        let years = now.year - s.year;
+        let months = now.month - s.month;
+        let days = now.day - s.day;
+        let hours = now.hour - s.hour;
+        let minutes = now.minute - s.minute;
+        let seconds = now.second - s.second;
+
+        if (seconds < 0) { seconds += 60; minutes -= 1; }
+        if (minutes < 0) { minutes += 60; hours -= 1; }
+        if (hours < 0) { hours += 24; days -= 1; }
+        if (days < 0) {
+          const prevMonth = now.month === 1 ? 12 : now.month - 1;
+          const prevYear = now.month === 1 ? now.year - 1 : now.year;
+          days += daysInMonth(prevYear, prevMonth);
+          months -= 1;
+        }
+        if (months < 0) { months += 12; years -= 1; }
+        if (years < 0) years = months = days = hours = minutes = seconds = 0;
+
+        document.getElementById("years").textContent = years;
+        document.getElementById("months").textContent = months;
+        document.getElementById("days").textContent = days;
+        document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+        document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+        document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+      }
+
+      updateCounter();
+      setInterval(updateCounter, 1000);
+
+      letterBody.textContent = CONFIG.letterText;
+      letterSignature.textContent = CONFIG.signature;
+
+      copyLetterBtn.addEventListener("click", async function () {
+        const full = CONFIG.letterText + "\n\n" + CONFIG.signature;
+        try {
+          await navigator.clipboard.writeText(full);
+          copyLetterBtn.textContent = "¡Copiada!";
+        } catch (e) {
+          copyLetterBtn.textContent = "No se pudo copiar";
+        }
+        setTimeout(function () { copyLetterBtn.textContent = "Copiar carta"; }, 2000);
+      });
+
+      CONFIG.photos.forEach(function (photo) {
+        const card = document.createElement("article");
+        card.className = photo.featured ? "photo-card featured" : "photo-card";
+
+        const frame = document.createElement("div");
+        frame.className = "photo-frame";
+
+        const img = document.createElement("img");
+        img.src = photo.src;
+        img.alt = photo.title;
+        img.loading = "lazy";
+
+        const fallback = document.createElement("div");
+        fallback.className = "photo-fallback";
+        fallback.innerHTML = "<span>" + photo.src + "</span><p>Sube este archivo a la raíz del repositorio.</p>";
+
+        img.addEventListener("error", function () {
+          img.style.display = "none";
+          fallback.style.display = "flex";
+        });
+
+        card.addEventListener("click", function () {
+          if (img.style.display === "none") return;
+          lightboxImg.src = photo.src;
+          lightboxCaption.textContent = photo.note ? photo.title + " — " + photo.note : photo.title;
+          lightbox.classList.add("open");
+        });
+
+        const caption = document.createElement("div");
+        caption.className = "photo-caption";
+        caption.innerHTML =
+          '<div class="photo-index">' + photo.label + '</div>' +
+          '<h3 class="photo-title">' + photo.title + '</h3>' +
+          (photo.note ? '<p class="photo-note">' + photo.note + '</p>' : '');
+
+        frame.appendChild(img);
+        frame.appendChild(fallback);
+        card.appendChild(frame);
+        card.appendChild(caption);
+        galleryList.appendChild(card);
+      });
+
+      function closeLightbox() {
+        lightbox.classList.remove("open");
+        lightboxImg.src = "";
+      }
+
+      lightboxClose.addEventListener("click", closeLightbox);
+      lightbox.addEventListener("click", function (e) { if (e.target === lightbox) closeLightbox(); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeLightbox(); });
+      
+    })();
   </script>
 </body>
 </html>
