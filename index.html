@@ -58,11 +58,12 @@
       overflow-x: hidden;
     }
 
+    /* Controles superiores */
     .top-controls {
       position: fixed;
       top: 16px;
       right: 16px;
-      z-index: 50;
+      z-index: 60;
       display: flex;
       gap: 8px;
     }
@@ -84,14 +85,10 @@
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
-    .icon-btn:hover {
-      border-color: var(--accent);
-    }
+    .icon-btn:hover { border-color: var(--accent); }
+    .icon-btn:active { transform: scale(0.96); }
 
-    .icon-btn:active {
-      transform: scale(0.96);
-    }
-
+    /* Pantalla de bloqueo */
     #lock-screen {
       position: fixed;
       inset: 0;
@@ -103,13 +100,16 @@
       align-items: center;
       justify-content: center;
       padding: 24px;
-      transition: opacity 0.45s ease, visibility 0.45s ease;
+      transition: opacity 0.35s ease;
     }
 
-    #lock-screen.unlocked {
+    #lock-screen.is-hiding {
       opacity: 0;
-      visibility: hidden;
       pointer-events: none;
+    }
+
+    #lock-screen.is-hidden {
+      display: none;
     }
 
     .lock-card {
@@ -177,9 +177,7 @@
       transition: opacity 0.2s ease;
     }
 
-    #pin-error.visible {
-      opacity: 1;
-    }
+    #pin-error.visible { opacity: 1; }
 
     .btn-primary {
       width: 100%;
@@ -192,16 +190,12 @@
       font-weight: 500;
       cursor: pointer;
       box-shadow: 0 10px 24px rgba(184, 99, 126, 0.24);
-      transition: transform 0.15s ease, opacity 0.2s ease;
+      transition: transform 0.15s ease;
     }
 
-    .btn-primary:active {
-      transform: scale(0.98);
-    }
+    .btn-primary:active { transform: scale(0.98); }
 
-    .shake {
-      animation: shake 0.35s ease;
-    }
+    .shake { animation: shake 0.35s ease; }
 
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
@@ -210,16 +204,19 @@
       75% { transform: translateX(-5px); }
     }
 
+    /* Contenido principal */
     #main-content {
+      display: none;
       max-width: 720px;
       margin: 0 auto;
       padding: 86px 20px 84px;
       opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.75s ease, transform 0.75s ease;
+      transform: translateY(14px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
     }
 
     #main-content.visible {
+      display: block;
       opacity: 1;
       transform: translateY(0);
     }
@@ -253,6 +250,7 @@
       margin: 0 auto;
     }
 
+    /* Música */
     .music-box {
       background: var(--bg-elevated);
       border: 1px solid var(--border);
@@ -283,9 +281,7 @@
       border-color: transparent;
     }
 
-    .music-btn:active {
-      transform: scale(0.98);
-    }
+    .music-btn:active { transform: scale(0.98); }
 
     .music-status {
       margin-top: 10px;
@@ -294,6 +290,7 @@
       min-height: 20px;
     }
 
+    /* Contador */
     .counter-card {
       background: var(--bg-elevated);
       border: 1px solid var(--border);
@@ -348,6 +345,7 @@
       margin-top: 16px;
     }
 
+    /* Carta */
     .letter-card {
       background: var(--bg-elevated);
       border: 1px solid var(--border);
@@ -413,10 +411,9 @@
       transition: border-color 0.2s ease;
     }
 
-    .btn-ghost:hover {
-      border-color: var(--accent-strong);
-    }
+    .btn-ghost:hover { border-color: var(--accent-strong); }
 
+    /* Galería */
     .section-header {
       text-align: center;
       margin-bottom: 30px;
@@ -476,9 +473,7 @@
       transition: transform 0.45s ease;
     }
 
-    .photo-card:hover .photo-frame img {
-      transform: scale(1.02);
-    }
+    .photo-card:hover .photo-frame img { transform: scale(1.02); }
 
     .photo-fallback {
       position: absolute;
@@ -499,9 +494,7 @@
       margin-bottom: 6px;
     }
 
-    .photo-caption {
-      padding: 22px 24px 26px;
-    }
+    .photo-caption { padding: 22px 24px 26px; }
 
     .photo-index {
       font-size: 0.74rem;
@@ -535,6 +528,7 @@
       margin-top: 64px;
     }
 
+    /* Lightbox */
     #lightbox {
       position: fixed;
       inset: 0;
@@ -548,9 +542,7 @@
       padding: 20px;
     }
 
-    #lightbox.open {
-      display: flex;
-    }
+    #lightbox.open { display: flex; }
 
     #lightbox img {
       max-width: 100%;
@@ -587,9 +579,7 @@
         grid-template-columns: repeat(3, 1fr);
         gap: 8px;
       }
-      .letter-card {
-        padding: 30px 20px;
-      }
+      .letter-card { padding: 30px 20px; }
     }
   </style>
 </head>
@@ -614,7 +604,6 @@
         maxlength="4"
         placeholder="••••"
         autocomplete="off"
-        autofocus
       />
 
       <p id="pin-error" role="alert">PIN incorrecto. Intenta de nuevo.</p>
@@ -710,48 +699,13 @@
       letterText: `Hoy hace 5 años nos hicimos novios a las 11:47 de la noche de tu cumpleaños, 6 meses después de descubrir que tanto nos podíamos querer, yo estaba tan feliz esa noche que no pude dormir y hay muchas veces que me quede pensando en las primeras veces de todas las cosas que hicimos y lo hermoso que fue para los dos, de verdad te doy las gracias por hacerme conocer el amor de esas maneras que me enseñastes, te agradezco tanto la dicha de ser tu pareja y haber descubierto lo hermoso de la vida a tu lado. Hay varias fotos que recopilan un poco de todas las primeras veces de muchas cosas que hemos hecho. Ojalá pronto pueda hacer un álbum para recolectar mas de nuestra vida juntos. Te amo hoy mañana y siempre, feliz aniversario❤️`,
       signature: "Siempre tuyo.",
       photos: [
-        {
-          src: "foto1.jpg",
-          label: "01 · Primer recuerdo",
-          title: "LA FOTO CON QUE EMPEZÓ TODO",
-          note: ""
-        },
-        {
-          src: "foto2.jpg",
-          label: "02 · Detalle",
-          title: "LA PRIMERA VEZ QUE TE HICE UN REGALO",
-          note: ""
-        },
-        {
-          src: "foto3.jpg",
-          label: "03 · Noches",
-          title: "LA PRIMERA VEZ QUE DORMIMOS JUNTOS",
-          note: ""
-        },
-        {
-          src: "foto4.jpg",
-          label: "04 · Familia",
-          title: "NUESTRA PRIMERA MASCOTA JUNTOS",
-          note: ""
-        },
-        {
-          src: "foto5.jpg",
-          label: "05 · Proyecto",
-          title: "NUESTRO PRIMER EMPRENDIMIENTO JUNTOS",
-          note: ""
-        },
-        {
-          src: "foto6.jpg",
-          label: "06 · Escapada",
-          title: "NUESTRO PRIMER VIAJE A LA PLAYA JUNTOS",
-          note: ""
-        },
-        {
-          src: "foto7.jpg",
-          label: "07 · Ruta",
-          title: "NUESTRO PRIMER VIAJE LARGO EN MOTO",
-          note: ""
-        },
+        { src: "foto1.jpg", label: "01 · Primer recuerdo", title: "LA FOTO CON QUE EMPEZÓ TODO", note: "" },
+        { src: "foto2.jpg", label: "02 · Detalle", title: "LA PRIMERA VEZ QUE TE HICE UN REGALO", note: "" },
+        { src: "foto3.jpg", label: "03 · Noches", title: "LA PRIMERA VEZ QUE DORMIMOS JUNTOS", note: "" },
+        { src: "foto4.jpg", label: "04 · Familia", title: "NUESTRA PRIMERA MASCOTA JUNTOS", note: "" },
+        { src: "foto5.jpg", label: "05 · Proyecto", title: "NUESTRO PRIMER EMPRENDIMIENTO JUNTOS", note: "" },
+        { src: "foto6.jpg", label: "06 · Escapada", title: "NUESTRO PRIMER VIAJE A LA PLAYA JUNTOS", note: "" },
+        { src: "foto7.jpg", label: "07 · Ruta", title: "NUESTRO PRIMER VIAJE LARGO EN MOTO", note: "" },
         {
           src: "foto8.jpg",
           label: "08 · Nuestro mayor milagro",
@@ -762,35 +716,114 @@
       ]
     };
 
-    const lockScreen = document.getElementById("lock-screen");
-    const lockCard = document.getElementById("lock-card");
-    const pinInput = document.getElementById("pin-input");
-    const pinError = document.getElementById("pin-error");
-    const unlockBtn = document.getElementById("unlock-btn");
-    const lockBtn = document.getElementById("lock-btn");
-    const mainContent = document.getElementById("main-content");
-    const themeToggle = document.getElementById("theme-toggle");
+    const $ = (id) => document.getElementById(id);
 
-    const musicBtn = document.getElementById("music-btn");
-    const musicStatus = document.getElementById("music-status");
-    const bgMusic = document.getElementById("bg-music");
+    const lockScreen = $("lock-screen");
+    const lockCard = $("lock-card");
+    const pinInput = $("pin-input");
+    const pinError = $("pin-error");
+    const unlockBtn = $("unlock-btn");
+    const lockBtn = $("lock-btn");
+    const mainContent = $("main-content");
+    const themeToggle = $("theme-toggle");
 
-    const letterBody = document.getElementById("letter-body");
-    const letterSignature = document.getElementById("letter-signature");
-    const copyLetterBtn = document.getElementById("copy-letter-btn");
-    const galleryList = document.getElementById("gallery-list");
+    const musicBtn = $("music-btn");
+    const musicStatus = $("music-status");
+    const bgMusic = $("bg-music");
 
-    const lightbox = document.getElementById("lightbox");
-    const lightboxImg = document.getElementById("lightbox-img");
-    const lightboxCaption = document.getElementById("lightbox-caption");
-    const lightboxClose = document.getElementById("lightbox-close");
+    const letterBody = $("letter-body");
+    const letterSignature = $("letter-signature");
+    const copyLetterBtn = $("copy-letter-btn");
+    const galleryList = $("gallery-list");
 
-    letterBody.textContent = CONFIG.letterText;
-    letterSignature.textContent = CONFIG.signature;
+    const lightbox = $("lightbox");
+    const lightboxImg = $("lightbox-img");
+    const lightboxCaption = $("lightbox-caption");
+    const lightboxClose = $("lightbox-close");
 
+    let isUnlocking = false;
+
+    /* Tema */
+    function syncThemeLabel() {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      themeToggle.textContent = isDark ? "Claro" : "Oscuro";
+    }
+    syncThemeLabel();
+
+    themeToggle.addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      syncThemeLabel();
+    });
+
+    /* Bloqueo / Desbloqueo */
+    function unlock() {
+      if (isUnlocking) return;
+      const value = String(pinInput.value || "").replace(/\D/g, "");
+
+      if (value !== CONFIG.pin) {
+        pinError.classList.add("visible");
+        lockCard.classList.remove("shake");
+        void lockCard.offsetWidth;
+        lockCard.classList.add("shake");
+        pinInput.focus();
+        return;
+      }
+
+      isUnlocking = true;
+      pinError.classList.remove("visible");
+      pinInput.value = "";
+
+      mainContent.style.display = "block";
+      requestAnimationFrame(() => {
+        mainContent.classList.add("visible");
+        lockScreen.classList.add("is-hiding");
+      });
+
+      lockBtn.style.display = "inline-flex";
+
+      setTimeout(() => {
+        lockScreen.classList.add("is-hidden");
+        isUnlocking = false;
+      }, 360);
+    }
+
+    function lock() {
+      bgMusic.pause();
+      syncMusicUI();
+
+      lockScreen.classList.remove("is-hidden", "is-hiding");
+      mainContent.classList.remove("visible");
+      mainContent.style.display = "none";
+      lockBtn.style.display = "none";
+      pinInput.value = "";
+      pinError.classList.remove("visible");
+      window.scrollTo({ top: 0, behavior: "instant" });
+      setTimeout(() => pinInput.focus(), 100);
+    }
+
+    unlockBtn.addEventListener("click", unlock);
+    lockBtn.addEventListener("click", lock);
+
+    pinInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        unlock();
+      }
+    });
+
+    pinInput.addEventListener("input", () => {
+      const cleaned = String(pinInput.value || "").replace(/\D/g, "").slice(0, 4);
+      if (pinInput.value !== cleaned) pinInput.value = cleaned;
+      pinError.classList.remove("visible");
+      if (cleaned.length === 4) {
+        setTimeout(unlock, 60);
+      }
+    });
+
+    /* Música */
     bgMusic.src = CONFIG.musicUrl;
     bgMusic.volume = 0.55;
-    musicStatus.textContent = CONFIG.musicTitle;
 
     function syncMusicUI() {
       const playing = !bgMusic.paused;
@@ -822,55 +855,7 @@
       musicStatus.textContent = "No se pudo cargar musica.mp3 desde la raíz del repositorio.";
     });
 
-    function syncThemeLabel() {
-      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-      themeToggle.textContent = isDark ? "Claro" : "Oscuro";
-    }
-    syncThemeLabel();
-
-    themeToggle.addEventListener("click", () => {
-      const current = document.documentElement.getAttribute("data-theme");
-      document.documentElement.setAttribute("data-theme", current === "dark" ? "light" : "dark");
-      syncThemeLabel();
-    });
-
-    function unlock() {
-      const value = pinInput.value.replace(/\D/g, "");
-      if (value === CONFIG.pin) {
-        pinError.classList.remove("visible");
-        lockScreen.classList.add("unlocked");
-        mainContent.classList.add("visible");
-        lockBtn.style.display = "inline-flex";
-        pinInput.value = "";
-        pinInput.blur();
-      } else {
-        pinError.classList.add("visible");
-        lockCard.classList.remove("shake");
-        void lockCard.offsetWidth;
-        lockCard.classList.add("shake");
-        pinInput.select();
-      }
-    }
-
-    function lock() {
-      mainContent.classList.remove("visible");
-      lockScreen.classList.remove("unlocked");
-      lockBtn.style.display = "none";
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      setTimeout(() => pinInput.focus(), 250);
-    }
-
-    unlockBtn.addEventListener("click", unlock);
-    lockBtn.addEventListener("click", lock);
-    pinInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") unlock();
-    });
-    pinInput.addEventListener("input", () => {
-      pinInput.value = pinInput.value.replace(/\D/g, "").slice(0, 4);
-      pinError.classList.remove("visible");
-      if (pinInput.value.length === 4) unlock();
-    });
-
+    /* Contador Venezuela */
     function getVenezuelaParts(date = new Date()) {
       const fmt = new Intl.DateTimeFormat("en-CA", {
         timeZone: CONFIG.timeZone,
@@ -915,21 +900,35 @@
       }
       if (months < 0) { months += 12; years -= 1; }
 
-      if (years < 0) {
-        years = months = days = hours = minutes = seconds = 0;
-      }
+      if (years < 0) years = months = days = hours = minutes = seconds = 0;
 
-      document.getElementById("years").textContent = years;
-      document.getElementById("months").textContent = months;
-      document.getElementById("days").textContent = days;
-      document.getElementById("hours").textContent = String(hours).padStart(2, "0");
-      document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
-      document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+      $("years").textContent = years;
+      $("months").textContent = months;
+      $("days").textContent = days;
+      $("hours").textContent = String(hours).padStart(2, "0");
+      $("minutes").textContent = String(minutes).padStart(2, "0");
+      $("seconds").textContent = String(seconds).padStart(2, "0");
     }
 
     updateCounter();
     setInterval(updateCounter, 1000);
 
+    /* Carta */
+    letterBody.textContent = CONFIG.letterText;
+    letterSignature.textContent = CONFIG.signature;
+
+    copyLetterBtn.addEventListener("click", async () => {
+      const full = `${CONFIG.letterText}\n\n${CONFIG.signature}`;
+      try {
+        await navigator.clipboard.writeText(full);
+        copyLetterBtn.textContent = "¡Copiada!";
+      } catch {
+        copyLetterBtn.textContent = "No se pudo copiar";
+      }
+      setTimeout(() => { copyLetterBtn.textContent = "Copiar carta"; }, 2000);
+    });
+
+    /* Galería y Lightbox */
     CONFIG.photos.forEach((photo) => {
       const card = document.createElement("article");
       card.className = photo.featured ? "photo-card featured" : "photo-card";
@@ -977,26 +976,10 @@
       lightbox.classList.remove("open");
       lightboxImg.src = "";
     }
-    lightboxClose.addEventListener("click", closeLightbox);
-    lightbox.addEventListener("click", (e) => {
-      if (e.target === lightbox) closeLightbox();
-    });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeLightbox();
-    });
 
-    copyLetterBtn.addEventListener("click", async () => {
-      const full = `${CONFIG.letterText}\n\n${CONFIG.signature}`;
-      try {
-        await navigator.clipboard.writeText(full);
-        copyLetterBtn.textContent = "¡Copiada!";
-      } catch {
-        copyLetterBtn.textContent = "No se pudo copiar";
-      }
-      setTimeout(() => {
-        copyLetterBtn.textContent = "Copiar carta";
-      }, 2000);
-    });
+    lightboxClose.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLightbox(); });
   </script>
 </body>
 </html>
