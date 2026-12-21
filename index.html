@@ -929,3 +929,74 @@
 
     updateCounter();
     setInterval(updateCounter, 1000);
+
+    CONFIG.photos.forEach((photo) => {
+      const card = document.createElement("article");
+      card.className = photo.featured ? "photo-card featured" : "photo-card";
+
+      const frame = document.createElement("div");
+      frame.className = "photo-frame";
+
+      const img = document.createElement("img");
+      img.src = photo.src;
+      img.alt = photo.title;
+      img.loading = "lazy";
+
+      const fallback = document.createElement("div");
+      fallback.className = "photo-fallback";
+      fallback.innerHTML = `<span>${photo.src}</span><p>Sube este archivo a la raíz del repositorio.</p>`;
+
+      img.addEventListener("error", () => {
+        img.style.display = "none";
+        fallback.style.display = "flex";
+      });
+
+      card.addEventListener("click", () => {
+        if (img.style.display === "none") return;
+        lightboxImg.src = photo.src;
+        lightboxCaption.textContent = photo.note ? `${photo.title} — ${photo.note}` : photo.title;
+        lightbox.classList.add("open");
+      });
+
+      const caption = document.createElement("div");
+      caption.className = "photo-caption";
+      caption.innerHTML = `
+        <div class="photo-index">${photo.label}</div>
+        <h3 class="photo-title">${photo.title}</h3>
+        ${photo.note ? `<p class="photo-note">${photo.note}</p>` : ""}
+      `;
+
+      frame.appendChild(img);
+      frame.appendChild(fallback);
+      card.appendChild(frame);
+      card.appendChild(caption);
+      galleryList.appendChild(card);
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      lightboxImg.src = "";
+    }
+    lightboxClose.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLightbox();
+    });
+
+    copyLetterBtn.addEventListener("click", async () => {
+      const full = `${CONFIG.letterText}\n\n${CONFIG.signature}`;
+      try {
+        await navigator.clipboard.writeText(full);
+        copyLetterBtn.textContent = "¡Copiada!";
+      } catch {
+        copyLetterBtn.textContent = "No se pudo copiar";
+      }
+      setTimeout(() => {
+        copyLetterBtn.textContent = "Copiar carta";
+      }, 2000);
+    });
+  </script>
+</body>
+</html>
